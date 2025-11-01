@@ -1,5 +1,5 @@
 - [[Home]]
-- [Backend Api](backend-api.md)
-- [Components Overview](components-overview.md)
-- [Frontend](frontend.md)
-- [K8s](k8s.md)
+- [[Backend Api]]
+- [[Components Overview]]
+- [[Frontend]]
+- [[K8s]]
