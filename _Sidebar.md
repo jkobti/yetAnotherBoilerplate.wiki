@@ -1,5 +1,7 @@
 - [[Home]]
-- [[Backend Api]]
-- [[Components Overview]]
-- [[Frontend]]
-- [[K8s]]
+- [Main](01-main)
+- [Folder Structure](02-folder_structure)
+- [Components Overview](03-components-overview)
+- [K8s](04-k8s)
+- [Backend Api](05-backend-api)
+- [Frontend](06-frontend)
