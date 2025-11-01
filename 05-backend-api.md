@@ -1,18 +1,54 @@
 # Backend API Service
 
-This document defines the core requirements, features, and architectural decisions for the primary API service (`packages/api/`), built using Django and Django REST Framework (DRF). The service is designed for modularity, high developer experience, and production readiness.
+This document defines the core requirements, features, and architectural decisions for the primary API service (`packages/backend/`), built using Django and Django REST Framework (DRF). The service is designed for modularity, high developer experience, and production readiness.
 
 ---
 
 ## 1. Core Technical Stack
 
-| Area              | Component                         | Note                                                                |
-| :---------------- | :-------------------------------- | :------------------------------------------------------------------ |
-| **Framework**     | Django                            | Recommended backend framework.                                      |
-| **API**           | Django REST Framework (DRF)       | Standard for building REST APIs on Django.                          |
-| **Database**      | PostgreSQL                        | Primary persistence layer, managed via Django ORM.                  |
-| **Documentation** | **`drf-spectacular`** + **ReDoc** | Automatic OpenAPI 3.0 generation paired with a modern rendering UI. |
+| Area                  | Component                         | Note                                                                                           |
+| :-------------------- | :-------------------------------- | :--------------------------------------------------------------------------------------------- |
+| **Framework**         | Django                            | Recommended backend framework.                                                                 |
+| **API**               | Django REST Framework (DRF)       | Standard for building REST APIs on Django.                                                     |
+| **Database**          | PostgreSQL                        | Primary persistence layer, managed via Django ORM.                                             |
+| **Documentation**     | **`drf-spectacular`** + **ReDoc** | Automatic OpenAPI 3.0 generation paired with a modern rendering UI.                            |
+| **Dependencies**      | Poetry                            | Manage deps in `pyproject.toml`; lock with `poetry.lock`. Use `poetry add` / `poetry install`. |
+| **Local Development** | Poetry                            | See `packages/backend/README.md` for setup and run instructions.                               |
 
+---
+
+## 1.1 Local development
+
+See `packages/backend/README.md` for local setup, environment variables, and run commands.
+
+### JWT authentication (for frontend apps)
+
+Endpoints (JSON):
+
+- Obtain tokens: `POST /api/auth/jwt/token/` → `{ "access": "...", "refresh": "..." }`
+- Refresh access: `POST /api/auth/jwt/refresh/` → `{ "access": "..." }`
+- Verify token: `POST /api/auth/jwt/verify/`
+
+Notes:
+- Send `Authorization: Bearer <access>` to call protected endpoints like `/api/v1/me`.
+- Credentials fields match the user model: `{ "email": "user@example.com", "password": "..." }`.
+- Token lifetimes (defaults): access 15 minutes, refresh 30 days.
+
+Examples:
+
+```http
+POST /api/auth/jwt/token/
+Content-Type: application/json
+
+{"email":"admin@example.com","password":"<your password>"}
+```
+
+```http
+GET /api/v1/me
+Authorization: Bearer <access>
+```
+
+For operational notes (troubleshooting, formatting, etc.), refer to `packages/backend/README.md`.
 ---
 
 ## 2. Core Backend Feature Requirements
@@ -171,7 +207,7 @@ Following the project's modularity principle, documentation endpoints should be 
        urlpatterns += [
            # The URL to the raw OpenAPI schema (used by the frontend)
            path('api/schema/', SpectacularAPIView.as_view(), name='schema'),
-           
+
            # The URL to the beautiful ReDoc UI
            path('api/docs/', SpectacularRedocView.as_view(url_name='schema'), name='redoc'),
        ]
@@ -329,7 +365,7 @@ Requirements:
 
 - Authorization: enforce admin-only access via RBAC (e.g., Django groups/permissions or role claims in JWT/OIDC tokens). Deny by default.
 - Auditing: record who invoked an admin action, when, and with what parameters and outcome. Store audit logs in an append-only fashion where feasible.
-- Rate limiting: apply conservative throttles distinct from public endpoints to prevent abuse.
+- Rate limiting: by default, user-facing endpoints are throttled globally (Anon/User). Admin endpoints are NOT throttled by default to avoid impeding internal workflows. If desired, you can enable per-view throttles on admin endpoints using DRF's ScopedRateThrottle (e.g., `throttle_scope = "admin"`) and configure a rate under `REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"]`.
 - Idempotency and safety: design write endpoints to be idempotent where possible; prefer explicit, narrowly scoped operations over generic commands.
 - CSRF and headers: for browser-based flows, ensure CSRF protection and strict security headers when accessed via the admin host/path.
 

@@ -4,3 +4,4 @@
 - [K8s](04-k8s)
 - [Backend Api](05-backend-api)
 - [Frontend](06-frontend)
+- [Precommit Tooling](07-precommit-tooling)
