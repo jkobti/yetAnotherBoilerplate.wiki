@@ -1,5 +1,4 @@
 - [[Home]]
-- [Main](01-main)
 - [Folder Structure](02-folder_structure)
 - [Components Overview](03-components-overview)
 - [K8s](04-k8s)
