@@ -2,6 +2,10 @@
 
 This document captures the detailed guidance for building and operating the client applications that ship with the yetanotherboilerplate project. A single Flutter codebase targets web, iOS, and Android; this doc expands on the core stack, optional integrations, and platform-specific release processes.
 
+> Current status (Nov 2025): The Flutter project is initialized with web support and two entry points: `lib/main.dart` (Customer) and `lib/main_admin.dart` (Admin). Mobile platform wrappers (iOS/Android) will be added later.
+
+> UI kit: A shared Flutter package now lives at `packages/ui_kit/` with theme tokens (spacing, color-seeded themes) and a `PrimaryButton` widget. The web apps consume it via a local path dependency.
+
 ## 1. Core Stack
 
 | Layer                | Recommendation                             | Notes                                                     |
@@ -149,3 +153,9 @@ Suggested environment variables:
 | `ADMIN_PORTAL_BASE_URL` | External URL of the deployed admin portal (if separate). |
 
 Build & deploy follow the same web pipeline as other Flutter web targets; see `Docs/k8s.md` for routing and ingress setup.
+
+### Auth demo (web)
+
+- Login: `/login` → uses `POST /api/auth/jwt/token/` and stores tokens in localStorage.
+- Sign up: `/signup` → uses `POST /api/auth/register/` to create an account and returns tokens.
+- Current user: Home screen calls `GET /api/v1/me` and shows email; Admin portal shows admin status via `is_staff`.

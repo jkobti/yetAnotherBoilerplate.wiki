@@ -5,3 +5,4 @@
 - [Backend Api](05-backend-api)
 - [Frontend](06-frontend)
 - [Precommit Tooling](07-precommit-tooling)
+- [Feature Checklist](08-feature-checklist)
