@@ -6,4 +6,7 @@
 - [Frontend](06-frontend)
 - [Precommit Tooling](07-precommit-tooling)
 - [Feature Checklist](08-feature-checklist)
+- [Backend Secrets](09-backend-secrets)
+- [Frontend Secrets](10-frontend-secrets)
+- [04a K8s Implementation Plan](04a-k8s-implementation-plan)
 - [Feature Flags](feature-flags)
