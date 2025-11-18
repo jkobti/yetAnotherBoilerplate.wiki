@@ -9,4 +9,5 @@
 - [Backend Secrets](09-backend-secrets)
 - [Frontend Secrets](10-frontend-secrets)
 - [04a K8s Implementation Plan](04a-k8s-implementation-plan)
+- [04b K8s Managed Deployment](04b-k8s-managed-deployment)
 - [Feature Flags](feature-flags)
